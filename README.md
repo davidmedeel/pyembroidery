@@ -1,4 +1,4 @@
-> **Fork notice (`davidmedeel/pyembroidery`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and `.SEW` writing support (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed `.HUS` support upstream in [EmbroidePy/pyembroidery#196](https://github.com/EmbroidePy/pyembroidery/pull/196).
+> **Fork notice (`davidmedeel/pyembroidery`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and `.SEW` writing support (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed upstream in [EmbroidePy/pyembroidery#196](https://github.com/EmbroidePy/pyembroidery/pull/196) (`.HUS`) and [EmbroidePy/pyembroidery#197](https://github.com/EmbroidePy/pyembroidery/pull/197) (`.SEW`).
 
 # pyembroidery
 
@@ -33,7 +33,7 @@ It should be complex enough to go very easily from points to stitches, fine grai
 ## Mandate
 pyembroidery must to be small enough to be finished in short order and big enough to pack a punch.
 
-* pyembroidery must read and write: PES, DST, EXP, JEF, VP3.
+* pyembroidery must read and write: PES, DST, EXP, JEF, VP3, HUS, SEW.
 * pyembroidery must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pyembroidery fully meets and exceeds all of these requirements.

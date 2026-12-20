@@ -1,3 +1,5 @@
+> **Fork notice (`davidmedeel/pyembroidery`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and perceptual `CIEDE2000` color matching to the fixed 29-color HUS palette. Proposed upstream in [EmbroidePy/pyembroidery#196](https://github.com/EmbroidePy/pyembroidery/pull/196).
+
 # pyembroidery
 
 Python library for the reading and writing of embroidery files.
@@ -5,9 +7,19 @@ Python library for the reading and writing of embroidery files.
 Compatible with Python 3. Python 2 support was dropped at end-of-life 1-1-2020.
 
 
-To install:
+To install this fork (with `.HUS` writing support):
 ```bash
-pip install pyembroidery
+pip install git+https://github.com/davidmedeel/pyembroidery.git
+```
+
+*(The official PyPI package `pip install pyembroidery` does not include `.HUS` writing until PR #196 is merged.)*
+
+Quick example (convert any supported format to `.hus`):
+```python
+import pyembroidery
+
+pattern = pyembroidery.read("design.pes")
+pyembroidery.write(pattern, "design.hus")
 ```
 
 Any suggestions or comments please raise an issue on the github.
@@ -24,8 +36,8 @@ pyembroidery must to be small enough to be finished in short order and big enoug
 * pyembroidery must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pyembroidery fully meets and exceeds all of these requirements.
-* It writes 10 embroidery formats including the mandated ones. 20 different format in total.
-* It reads 40 embroidery formats including the mandated ones. 46 different formats in total.
+* It writes 11 embroidery formats including the mandated ones (including `.hus`). 20 different formats in total.
+* It reads 41 embroidery formats including the mandated ones. 47 different formats in total.
 * It supports all the core commands where that format can use said command as well as FAST and SLOW for .u01.
 * SEQUINS work in all supported formats (.dst) that are known to support sequins. Further it supports SEQUIN to JUMP operations on the other formats.
 

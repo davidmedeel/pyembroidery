@@ -29,6 +29,7 @@ write_exp = EmbPattern.write_exp
 write_vp3 = EmbPattern.write_vp3
 write_jef = EmbPattern.write_jef
 write_hus = EmbPattern.write_hus
+write_sew = EmbPattern.write_sew
 write_u01 = EmbPattern.write_u01
 write_csv = EmbPattern.write_csv
 write_json = EmbPattern.write_json

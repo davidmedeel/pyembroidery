@@ -1,4 +1,4 @@
-> **Fork notice (`davidmedeel/pyembroidery`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and perceptual `CIEDE2000` color matching to the fixed 29-color HUS palette. Proposed upstream in [EmbroidePy/pyembroidery#196](https://github.com/EmbroidePy/pyembroidery/pull/196).
+> **Fork notice (`davidmedeel/pyembroidery`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and `.SEW` writing support (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed `.HUS` support upstream in [EmbroidePy/pyembroidery#196](https://github.com/EmbroidePy/pyembroidery/pull/196).
 
 # pyembroidery
 
@@ -7,19 +7,20 @@ Python library for the reading and writing of embroidery files.
 Compatible with Python 3. Python 2 support was dropped at end-of-life 1-1-2020.
 
 
-To install this fork (with `.HUS` writing support):
+To install this fork (with `.HUS` and `.SEW` writing support):
 ```bash
 pip install git+https://github.com/davidmedeel/pyembroidery.git
 ```
 
-*(The official PyPI package `pip install pyembroidery` does not include `.HUS` writing until PR #196 is merged.)*
+*(The official PyPI package `pip install pyembroidery` does not include `.HUS` or `.SEW` writing.)*
 
-Quick example (convert any supported format to `.hus`):
+Quick example (convert any supported format to `.hus` or `.sew`):
 ```python
 import pyembroidery
 
 pattern = pyembroidery.read("design.pes")
 pyembroidery.write(pattern, "design.hus")
+pyembroidery.write(pattern, "design.sew")  # up to 12 colors
 ```
 
 Any suggestions or comments please raise an issue on the github.
@@ -36,7 +37,7 @@ pyembroidery must to be small enough to be finished in short order and big enoug
 * pyembroidery must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pyembroidery fully meets and exceeds all of these requirements.
-* It writes 11 embroidery formats including the mandated ones (including `.hus`). 20 different formats in total.
+* It writes 12 embroidery formats including the mandated ones (including `.hus` and `.sew`). 21 different formats in total.
 * It reads 41 embroidery formats including the mandated ones. 47 different formats in total.
 * It supports all the core commands where that format can use said command as well as FAST and SLOW for .u01.
 * SEQUINS work in all supported formats (.dst) that are known to support sequins. Further it supports SEQUIN to JUMP operations on the other formats.
@@ -130,6 +131,7 @@ Pyembroidery will write:
 * .tbf
 * .gcode
 * .hus
+* .sew
 
 Pyembroidery will read:
 * .pes (mandated)
@@ -233,6 +235,9 @@ The Gcode is intended for a number of hobbyist projects that use a gcode control
 
 #### Reading and Writing HUS:
 The HUS format requires an obscure and defunct form of compression. The EmbCompress module performs both decompression and canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) in pure Python, with no compiled dependencies or DLLs. `HusWriter` supports writing `.hus` files with stitches, jumps, trims (encoded as jump), color changes, and multi-block compression. Because the HUS format only supports a fixed 29-color palette (without cyan or turquoise shades), `HusWriter` maps thread colors to the nearest HUS color using perceptual `CIEDE2000` color difference; do not treat a `.hus` file as the source of truth for exact original colors when another format is available.
+
+#### Writing SEW:
+`SewWriter` writes legacy Janome `.sew` files (up to 12 colors) with exact per-block 16-bit word counts at `0x32`, header flags at `0x1A`, `MAX_STITCH_DISTANCE`/`MAX_JUMP_DISTANCE = 127` encoding, preserved jump/color-change offsets, and perceptual `CIEDE2000` color matching against `EmbThreadSew` (indices `1..78`, skipping `0 = Unknown`).
 
 ### IO
 Starting in version 1.5.0, we no longer silently pass errors. Explicit IOErrors are raised if the writer is not supported, does not exist, or reading a file that does not exist.
